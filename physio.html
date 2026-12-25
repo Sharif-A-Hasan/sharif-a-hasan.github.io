@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home physiotherapy machine | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Folding home physiotherapy machine that supports six exercises.">
+<meta property="og:title" content="Home physiotherapy machine | Sharif Hasan">
+<meta property="og:description" content="Folding home physiotherapy machine that supports six exercises.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Home physiotherapy machine</h1><p class="lead">We designed a folding machine that patients can borrow from their physiotherapist and use for six exercises at home. I worked on it from the first concepts to the final CAD and assembly drawing.</p><dl class="facts"><dt>Year</dt><dd>2024</dd><dt>Project</dt><dd>Introduction to Design (MCG 2101), team of five</dd><dt>Tools</dt><dd>CAD, technical drawing</dd></dl></div><div class="two f"><figure class=""><img src="img/physio-iso-985.webp" srcset="img/physio-iso-640.webp 640w, img/physio-iso-985.webp 985w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="985" height="1116" alt="Machine set up for use." class="pad" loading="lazy" decoding="async"><figcaption>Machine set up for use.</figcaption></figure><figure class=""><img src="img/physio-folded-543.webp" srcset="img/physio-folded-543.webp 543w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="543" height="1119" alt="Machine folded for storage." class="pad" loading="lazy" decoding="async"><figcaption>Machine folded for storage.</figcaption></figure></div><div class="t"><h2>Problem</h2><p>The request came from a physiotherapist who wanted something patients could take home. It had to work for six quite different exercises and still be easy to move and put away.</p></div><div class="t"><h2>Approach</h2><p>We based it on a bench with slotted towers at one end. Each exercise has its own attachment, and they go onto the towers or the bench with pegs, pins and magnets.</p></div><figure class="clip md"><video src="img/physio-anim.mp4" poster="img/physio-anim-846.webp" width="846" height="774" class="box" controls muted loop playsinline preload="none" aria-label="Full assembly."></video><figcaption><span>Full assembly.</span></figcaption></figure><div class="t"><p>The hip attachment slides along a rail with a one-way ratchet, so it holds the stretch wherever the patient stops and only lets go when a pin is pulled. The knee strap locks every 45° and is held in place with a screw.</p></div><div class="two"><figure class=""><img src="img/physio-ratchet2-931.webp" srcset="img/physio-ratchet2-640.webp 640w, img/physio-ratchet2-931.webp 931w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="931" height="512" alt="Ratchet carriage." loading="lazy" decoding="async"><figcaption>Ratchet carriage.</figcaption></figure><figure class="clip "><video src="img/physio-knee-anim.mp4" poster="img/physio-knee-anim-874.webp" width="874" height="782" class="box" controls muted loop playsinline preload="none" aria-label="Knee strap lock."></video><figcaption><span>Knee strap lock.</span></figcaption></figure></div><figure class="clip md"><video src="img/physio-rail-anim.mp4" poster="img/physio-rail-anim-1030.webp" width="1030" height="718" class="box" controls muted loop playsinline preload="none" aria-label="Hip attachment on its rail."></video><figcaption><span>Hip attachment on its rail.</span></figcaption></figure><div class="t"><h2>Results</h2><p>The design covers all six exercises with one frame that folds up and rolls on wheels. We submitted a full CAD model and an assembly drawing with 61 parts.</p></div><div class="t"><h2>Next steps</h2><p>It only exists in CAD so far. The first things I'd want to build and load are the ratchet and the folding legs.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="mirror-mounts.html">Next: Terahertz mirror mounts</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

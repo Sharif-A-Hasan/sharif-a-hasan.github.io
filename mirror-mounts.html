@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terahertz mirror mounts | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Adjustable 3D-printed mirror mounts for a terahertz spectroscopy lab.">
+<meta property="og:title" content="Terahertz mirror mounts | Sharif Hasan">
+<meta property="og:description" content="Adjustable 3D-printed mirror mounts for a terahertz spectroscopy lab.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Terahertz mirror mounts</h1><p class="lead">On my first co-op term, I designed adjustable mounts for a set of custom mirrors in a terahertz optics lab.</p><dl class="facts"><dt>Year</dt><dd>2024</dd><dt>Project</dt><dd>Ultrafast THz Spectroscopy Group, University of Ottawa (co-op)</dd><dt>Tools</dt><dd>Onshape, 3D printing, Excel</dd></dl></div><figure class="clip "><video src="img/mounts-parts.mp4" poster="img/mounts-parts-1360.webp" width="1360" height="760" class="" controls muted loop playsinline preload="none" aria-label="Tilt-and-swivel mount: base, frame, mirror plate and two knobs. Rendered from the CAD model."></video><figcaption><span>Tilt-and-swivel mount: base, frame, mirror plate and two knobs. Rendered from the CAD model.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>The group wanted a longer terahertz beam path on the same optical table. A terahertz beam spreads as it travels, so after a few metres it can be wider than the mirror it has to hit. The mirrors were custom 6 by 2 inch aluminum plates, and standard optical mounts weren't made for them.</p></div><div class="t"><h2>Approach</h2><p>I started with the spreading, because the beam has to fit on the mirror. I made a small calculator in Excel where I could change the beam size, wavelength and distance and see how wide the beam would get. You can try it here.</p></div><figure id="beam"><canvas role="img" aria-label="A terahertz beam widening as it travels towards a 6 by 2 inch mirror"></canvas>
+<div class="ctl"><label for="d0">Starting beam diameter<output id="d0v"></output><input type="range" id="d0" min="0.5" max="2" step="0.05" value="1"></label>
+<label for="len">Path length<output id="lenv"></output><input type="range" id="len" min="1" max="5" step="0.1" value="3"></label>
+<label for="wl">Wavelength<output id="wlv"></output><input type="range" id="wl" min="150" max="300" step="10" value="150"></label></div>
+<dl><div><dt>Diameter at the end</dt><dd id="dend"></dd></div><div><dt>Growth</dt><dd id="grow"></dd></div><div><dt>Fits the 2 in mirror</dt><dd id="fit"></dd></div></dl>
+<figcaption>Interactive version of my Excel calculator, using the same equations. The mirror and the beam width are to scale with each other, but the path length is not.</figcaption></figure>
+<script src="beam.js" defer></script><div class="t"><p>A wider beam spreads much less. At a wavelength of 150 µm, a 0.5 inch beam grows to 1.85 inches over 3 m, while a 1 inch beam only reaches 1.34.</p><p>The mounts were the main part of the work. A small error in the angle of a mirror moves the beam a long way after a few metres, so they had to be easy to adjust. I modelled five in Onshape, each with a different way of attaching to the table and setting the angle.</p></div><div class="two"><figure class=""><img src="img/mounts-plate-1300.webp" srcset="img/mounts-plate-640.webp 640w, img/mounts-plate-1300.webp 1300w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="1300" height="975" alt="Mirror plate with tapped mounting holes." loading="lazy" decoding="async"><figcaption>Mirror plate with tapped mounting holes.</figcaption></figure><figure class=""><img src="img/mounts-print-1300.webp" srcset="img/mounts-print-640.webp 640w, img/mounts-print-1300.webp 1300w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="1300" height="975" alt="3D-printed mount before assembly." loading="lazy" decoding="async"><figcaption>3D-printed mount before assembly.</figcaption></figure></div><table class="grid-t "><caption>Adjustments on each design, measured from the CAD models.</caption><thead><tr><th scope="col">Mount</th><th scope="col">Tilt</th><th scope="col">Swivel</th><th scope="col">Slide</th></tr></thead><tbody><tr><th scope="row">Fixed post</th><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">Slotted foot</th><td>No</td><td>No</td><td>16 mm</td></tr><tr><th scope="row">Tilt</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Tilt and swivel</th><td>Yes</td><td>±17°</td><td>No</td></tr><tr><th scope="row">Swivel and slide</th><td>Yes</td><td>Yes</td><td>56 mm</td></tr></tbody></table><div class="two"><figure class="clip "><video src="img/mounts-tilt.mp4" poster="img/mounts-tilt-1280.webp" width="1280" height="536" class="" controls muted loop playsinline preload="none" aria-label="Tilt adjustment."></video><figcaption><span>Tilt adjustment.</span></figcaption></figure><figure class="clip "><video src="img/mounts-swivel.mp4" poster="img/mounts-swivel-1280.webp" width="1280" height="536" class="" controls muted loop playsinline preload="none" aria-label="Swivel and slide base."></video><figcaption><span>Swivel and slide base.</span></figcaption></figure></div><div class="t"><h2>Results</h2><p>I printed two of the mounts and test-fitted them. The project stopped before the end of the term because some of the lab equipment was damaged, so the mounts were never used in a full setup.</p></div><figure class="clip "><video src="img/mounts-lab.mp4" poster="img/mounts-lab-1920.webp" width="1920" height="804" class="" controls muted loop playsinline preload="none" aria-label="The five mounts on an optical table. The layout is illustrative."></video><figcaption><span>The five mounts on an optical table. The layout is illustrative.</span></figcaption></figure><div class="t"><h2>Next steps</h2><p>I'd check whether the printed mounts hold their angle over time, or whether they need to be machined from aluminum.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="truss.html">Next: Truss bridge load test</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

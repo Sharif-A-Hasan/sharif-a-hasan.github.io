@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wing and spar sizing | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MATLAB sweep of wing dimensions and spar optimization for an SAE Aero Design aircraft.">
+<meta property="og:title" content="Wing and spar sizing | Sharif Hasan">
+<meta property="og:description" content="MATLAB sweep of wing dimensions and spar optimization for an SAE Aero Design aircraft.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Wing and spar sizing</h1><p class="lead">I work on two MATLAB tools for our SAE Aero Design aircraft. One compares wing dimensions and the other sizes the spars.</p><dl class="facts"><dt>Year</dt><dd>2026</dd><dt>Project</dt><dd>uOttawa Aeronautics, SAE Aero Design</dd><dt>Tools</dt><dd>MATLAB, XFLR5</dd></dl></div><figure class="clip "><div class="scroll"><video src="img/sizing-sweep.mp4" poster="img/sizing-sweep-1420.webp" width="1420" height="840" class="box" controls muted loop playsinline preload="none" aria-label="Wing area, takeoff speed and induced drag of the designs that pass the root chord filter, shown as a sample of 26,000. The black line is the smallest wing area for each takeoff speed."></video></div><figcaption><span>Wing area, takeoff speed and induced drag of the designs that pass the root chord filter, shown as a sample of 26,000. The black line is the smallest wing area for each takeoff speed.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>A bigger wing gets you off the ground at a lower speed, but it is heavier and has more drag. We had been trying designs one at a time in XFLR5, which was slow and never really showed us that trade-off.</p></div><div class="t"><h2>Approach</h2><p>I wrote the first version of the sizing tool with a teammate and have kept extending it. It goes through every combination of span, tip chord and taper at a takeoff mass of 22.6 kg and works out the takeoff speed, induced drag and area. It drops any wing with a root chord too small or too large to build. The current version checks 10.7 million combinations with spans up to 2.44 m, and 6.1 million of them pass that filter.</p><p>The second tool calculates the lift, shear force and bending moment along the wing and sizes two spars to carry them. It starts from 1,000 random designs, then keeps refining the best one.</p></div><div class="t"><h2>Results</h2><p>The team picked the 10 ft wing below with an earlier version of the sweep, before the span limit in the current one. We then checked that wing in XFLR5 and STAR-CCM+.</p></div><div class="two a"><figure class=""><img src="img/wing-top-1458.webp" srcset="img/wing-top-640.webp 640w, img/wing-top-1458.webp 1458w" sizes="(min-width:1216px) 536px, (min-width:821px) calc(50vw - 44px), calc(100vw - 56px)" width="1458" height="421" alt="Selected wing, with the flap in blue." loading="lazy" decoding="async"><figcaption>Selected wing, with the flap in blue.</figcaption></figure><div><table><caption>Selected wing.</caption><tr><th scope="row">Span</th><td>10 ft</td></tr><tr><th scope="row">Area</th><td>1.82 m²</td></tr><tr><th scope="row">Root chord</th><td>0.69 m</td></tr><tr><th scope="row">Taper ratio</th><td>0.72</td></tr><tr><th scope="row">Takeoff speed</th><td>13.6 m/s</td></tr></table></div></div><div class="t"><p>The spar tool is separate, and so far it has only run on a test case, not on the wing above. It went through 1,408 designs. The random search got the two spars in each half of the wing down to 179.1 g, and the refinement took that to 142.5 g. It can't go much lighter because tip deflection is already at 99.8% of the limit.</p></div><figure class="clip "><div class="scroll"><video src="img/spar-search.mp4" poster="img/spar-search-1560.webp" width="1560" height="840" class="box" controls muted loop playsinline preload="none" aria-label="Spar mass of each design in the test case."></video></div><figcaption><span>Spar mass of each design in the test case.</span></figcaption></figure><figure class=""><div class="scroll"><img src="img/spar-section.svg" width="1166" height="350" alt="Final size and position of both spars at the wing root, to scale." loading="lazy" decoding="async"></div><figcaption>Final size and position of both spars at the wing root, to scale.</figcaption></figure><div class="t"><h2>Next steps</h2><p>Next, the spar tool needs the loads from the wing we actually picked. A design at 99.8% of the deflection limit also leaves no room for error, so I'd add a margin.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="pendulum.html">Next: Inverted pendulum</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

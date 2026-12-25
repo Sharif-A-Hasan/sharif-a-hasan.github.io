@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fuselage CFD | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3D ANSYS Fluent simulation of an SAE Aero Design fuselage at 5, 10 and 20 degrees.">
+<meta property="og:title" content="Fuselage CFD | Sharif Hasan">
+<meta property="og:description" content="3D ANSYS Fluent simulation of an SAE Aero Design fuselage at 5, 10 and 20 degrees.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Fuselage CFD</h1><p class="lead">I ran a 3D simulation of an SAE Aero Design Advanced Class fuselage to see how much lift and drag it adds.</p><dl class="facts"><dt>Year</dt><dd>2026</dd><dt>Project</dt><dd>uOttawa Aeronautics, SAE Aero Design</dd><dt>Tools</dt><dd>ANSYS Fluent</dd></dl></div><figure class="clip "><video src="img/fuselage-flow.mp4" poster="img/fuselage-flow-1600.webp" width="1600" height="864" class="box" controls muted loop playsinline preload="none" aria-label="Surface pressure and streamlines at 10° and 13.9 m/s. The grey area is where the wing attaches."></video><figcaption><span>Surface pressure and streamlines at 10° and 13.9 m/s. The grey area is where the wing attaches.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>Our wing analysis leaves the fuselage out completely. I wanted a rough idea of what we were missing, especially once the aircraft pitches up.</p></div><div class="t"><h2>Approach</h2><p>The fuselage is symmetric, so I only modelled half of it, with about 450,000 cells and a k-ω turbulence model. I ran 5°, 10° and 20°, and let each one go until the forces stopped changing.</p></div><figure class=""><div class="scroll"><img src="img/fuselage-conv-1200.webp" srcset="img/fuselage-conv-640.webp 640w, img/fuselage-conv-1200.webp 1200w, img/fuselage-conv-2200.webp 2200w" sizes="(min-width:1216px) 1104px, calc(100vw - 56px)" width="3300" height="1236" alt="Lift and drag during each run." loading="lazy" decoding="async"></div><figcaption>Lift and drag during each run.</figcaption></figure><div class="t"><h2>Results</h2><p>Going from 5° to 20° only gets you 22% more lift, but the drag becomes 11 times higher. At 20° the flow has separated from the rear of the fuselage, and the drag is more than double what it was at 10°.</p></div><table class="grid-t "><caption>Forces on the half model at 13.9 m/s.</caption><thead><tr><th scope="col">Angle of attack</th><th scope="col">Lift</th><th scope="col">Drag</th></tr></thead><tbody><tr><th scope="row">5°</th><td>2.32 N</td><td>0.10 N</td></tr><tr><th scope="row">10°</th><td>2.47 N</td><td>0.46 N</td></tr><tr><th scope="row">20°</th><td>2.83 N</td><td>1.07 N</td></tr></tbody></table><div class="t"><h2>Next steps</h2><p>The 0° case isn't finished yet. I'd also repeat one of the angles on a finer mesh to see how much the numbers move.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="wing-polars.html">Next: Wing lift and drag model</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three-element airfoil CFD | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ANSYS Fluent mesh, turbulence model and slat study of the 30P30N airfoil.">
+<meta property="og:title" content="Three-element airfoil CFD | Sharif Hasan">
+<meta property="og:description" content="ANSYS Fluent mesh, turbulence model and slat study of the 30P30N airfoil.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Three-element airfoil CFD</h1><p class="lead">I used the 30P30N, a well-studied research airfoil with a slat and a flap, to find out how much my CFD setup affects the answer.</p><dl class="facts"><dt>Year</dt><dd>2026</dd><dt>Project</dt><dd>uOttawa Aeronautics, SAE Aero Design</dd><dt>Tools</dt><dd>SolidWorks, ANSYS Fluent</dd></dl></div><figure class="clip "><div class="scroll"><video src="img/highlift-flow.mp4" poster="img/highlift-flow-1600.webp" width="1600" height="778" class="box" controls muted loop playsinline preload="none" aria-label="Air speed at 0° and 10 m/s. The streaks follow the flow and are slowed down."></video></div><figcaption><span>Air speed at 0° and 10 m/s. The streaks follow the flow and are slowed down.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>Airfoils with slats and flaps are hard to simulate. The gaps are narrow and some of the flow is separated, so you can change the mesh or the turbulence model and get a different answer. I wanted to know how different before I relied on CFD for our own airfoils.</p></div><div class="t"><h2>Approach</h2><p>I drew the geometry in SolidWorks from published coordinates and ran every case at 0° and 10 m/s. Then I changed one thing at a time: first the turbulence model, then the slat, then the number of cells. Taking the slat off changes the shape, so that case needed its own mesh.</p></div><figure class=""><div class="scroll"><img src="img/highlift-mesh-1200.webp" srcset="img/highlift-mesh-640.webp 640w, img/highlift-mesh-1200.webp 1200w, img/highlift-mesh-2200.webp 2200w" sizes="(min-width:1216px) 1104px, calc(100vw - 56px)" width="3000" height="1380" alt="Coarse and fine meshes around the slat." loading="lazy" decoding="async"></div><figcaption>Coarse and fine meshes around the slat.</figcaption></figure><div class="t"><h2>Results</h2><p>The two turbulence models agree on lift to within 2%. That only shows the choice matters little here, since both could be off by the same amount. Taking the slat off barely changed the lift either, which makes sense at 0°, because a slat is there to delay stall and nothing is close to stalling yet.</p></div><table class="grid-t "><caption>Turbulence model and slat comparisons.</caption><thead><tr><th scope="col">Case</th><th scope="col">Cells</th><th scope="col">Lift coefficient</th></tr></thead><tbody><tr><th scope="row">Spalart-Allmaras</th><td>926,000</td><td>2.09</td></tr><tr><th scope="row">Transition SST</th><td>926,000</td><td>2.06</td></tr><tr><th scope="row">With slat</th><td>389,000</td><td>2.05</td></tr><tr><th scope="row">Without slat</th><td>362,000</td><td>2.05</td></tr></tbody></table><figure class="clip "><div class="scroll"><video src="img/highlift-slat.mp4" poster="img/highlift-slat-1600.webp" width="1600" height="784" class="box" controls muted loop playsinline preload="none" aria-label="Vortex behind the slat, from the same solution."></video></div><figcaption><span>Vortex behind the slat, from the same solution.</span></figcaption></figure><div class="t"><p>The mesh matters more. Lift went up every time I refined it, from 2.06 to 2.17, and on the fine mesh it never settled, moving between 2.09 and 2.21. So I can't call these results mesh independent. The two tables also come from different meshes, so they shouldn't be compared with each other.</p></div><table class="grid-t "><caption>Mesh study with the Transition SST model.</caption><thead><tr><th scope="col">Mesh</th><th scope="col">Cells</th><th scope="col">Lift coefficient</th></tr></thead><tbody><tr><th scope="row">Coarse</th><td>274,000</td><td>2.06</td></tr><tr><th scope="row">Medium</th><td>411,000</td><td>2.09</td></tr><tr><th scope="row">Fine</th><td>640,000</td><td>2.17 (mean)</td></tr></tbody></table><figure class=""><div class="scroll"><img src="img/highlift-cp-1200.webp" srcset="img/highlift-cp-640.webp 640w, img/highlift-cp-1200.webp 1200w, img/highlift-cp-2200.webp 2200w" sizes="(min-width:1216px) 1104px, calc(100vw - 56px)" width="2700" height="1618" alt="Surface pressure on the three meshes." loading="lazy" decoding="async"></div><figcaption>Surface pressure on the three meshes.</figcaption></figure><div class="t"><h2>Next steps</h2><p>I'd run the fine mesh as a transient simulation, to find out whether the flow itself is unsteady or the solver is just struggling. After that I'd compare the surface pressure with published wind tunnel data.</p><p>I used the same software on a 3D case as well, the <a href="fuselage.html">fuselage of our aircraft</a>.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="wing-polars.html">Next: Wing lift and drag model</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

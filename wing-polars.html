@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wing lift and drag model | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nonlinear lifting-line model of a flapped wing using CFD and XFOIL airfoil data.">
+<meta property="og:title" content="Wing lift and drag model | Sharif Hasan">
+<meta property="og:description" content="Nonlinear lifting-line model of a flapped wing using CFD and XFOIL airfoil data.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Wing lift and drag model</h1><p class="lead">I wrote a MATLAB model that predicts a wing's lift and drag from airfoil data, and used it to find which part of a flapped wing stalls first.</p><dl class="facts"><dt>Year</dt><dd>2026</dd><dt>Project</dt><dd>uOttawa Aeronautics, SAE Aero Design</dd><dt>Tools</dt><dd>MATLAB, XFOIL, OpenFOAM</dd></dl></div><figure class="clip "><div class="scroll"><video src="img/wing-flow.mp4" poster="img/wing-flow-1600.webp" width="1600" height="900" class="box" controls muted loop playsinline preload="none" aria-label="Air moving over the wing at 10° and 9 m/s, from the OpenFOAM simulation. The flow is slowed down."></video></div><figcaption><span>Air moving over the wing at 10° and 9 m/s, from the OpenFOAM simulation. The flow is slowed down.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>A good airfoil doesn't guarantee a good wing. The flap on this wing only covers the inner section, and the propellers and the ground change the lift too, so we couldn't just take the airfoil numbers and assume that the wing would match them.</p></div><div class="t"><h2>Approach</h2><p>The model splits the wing into 640 panels and looks up the airfoil data for each one at its own angle of attack and Reynolds number. The flapped part uses my Fluent results and the rest uses XFOIL. The solver raises the angle until the first panel stalls, then stops there.</p></div><figure class=""><div class="scroll"><img src="img/nllt-section-polars.svg" width="1166" height="476" alt="Airfoil data for the flapped inner section and the outer section." loading="lazy" decoding="async"></div><figcaption>Airfoil data for the flapped inner section and the outer section.</figcaption></figure><div class="t"><p>To check the code, I compared it with the exact solution for an elliptic wing and with a published formula for ground effect. We also ran the full wing in OpenFOAM with 3.7 million cells.</p></div><figure class="clip "><div class="scroll"><video src="img/wing-3d.mp4" poster="img/wing-3d-1600.webp" width="1600" height="900" class="box" controls muted loop playsinline preload="none" aria-label="The same simulation from 0° to 11°. The dark spots behind it are vortices from the wing tips and the ends of the flap."></video></div><figcaption><span>The same simulation from 0° to 11°. The dark spots behind it are vortices from the wing tips and the ends of the flap.</span></figcaption></figure><div class="t"><h2>Results</h2><p>The outer part of the wing stalls first, when the whole wing is at a lift coefficient of 1.43, even though the flapped airfoil can reach 2.7 by itself. The model stops at that point, so it can't say how much more lift the wing might gain afterwards. Swapping in the S1223 RTL airfoil on the same wing shape raises the lift coefficient at first stall to 2.28.</p></div><figure class=""><div class="scroll"><img src="img/nllt-airfoil-comparison.svg" width="1166" height="428" alt="Seven airfoils on the same 8 ft wing with a 15° flap. The NLR 7301, used for the rest of this page, is in orange. Five of the others didn't fully converge at every angle, with leftover errors of up to 4%, so this is a first comparison and not a final ranking." loading="lazy" decoding="async"></div><figcaption>Seven airfoils on the same 8 ft wing with a 15° flap. The NLR 7301, used for the rest of this page, is in orange. Five of the others didn't fully converge at every angle, with leftover errors of up to 4%, so this is a first comparison and not a final ranking.</figcaption></figure><div class="t"><p>The model matches the elliptic wing to within 0.3% and the ground effect formula to within 5%. OpenFOAM gives a similar slope, but its lift coefficient is about 0.13 lower and its lift peaks near 11°, while the first panel in my model stalls at 9.6°. The OpenFOAM points above 12° didn't converge, so I don't rely on them.</p></div><figure class=""><div class="scroll"><img src="img/of-vs-llt.svg" width="1166" height="476" alt="Lifting-line model and OpenFOAM for the same wing at 9 m/s, without the propellers or the ground." loading="lazy" decoding="async"></div><figcaption>Lifting-line model and OpenFOAM for the same wing at 9 m/s, without the propellers or the ground.</figcaption></figure><div class="t"><h2>Next steps</h2><p>I'd like to find out where the gap between the two methods comes from. I'd also try other airfoils on the outer section, since it stalls first.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="gear-reducer.html">Next: Two-stage gear reducer</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>

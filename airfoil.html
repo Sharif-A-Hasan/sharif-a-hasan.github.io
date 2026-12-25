@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flapped airfoil CFD | Sharif Hasan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ANSYS Fluent study of the NLR 7301 airfoil with a slotted flap from -14 to 18 degrees.">
+<meta property="og:title" content="Flapped airfoil CFD | Sharif Hasan">
+<meta property="og:description" content="ANSYS Fluent study of the NLR 7301 airfoil with a slotted flap from -14 to 18 degrees.">
+<meta property="og:image" content="https://sharif-a-hasan.github.io/img/mounts-lab-og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap"><a class="name" href="index.html">Sharif Hasan</a><nav><a href="index.html#projects">Projects</a><a href="about.html">About</a></nav></header>
+<main>
+<div class="wrap"><div class="head"><h1>Flapped airfoil CFD</h1><p class="lead">I simulated a flapped airfoil in ANSYS Fluent from −14° to 18° to get lift, drag and moment data for our wing analysis.</p><dl class="facts"><dt>Year</dt><dd>2026</dd><dt>Project</dt><dd>uOttawa Aeronautics, SAE Aero Design</dd><dt>Tools</dt><dd>ANSYS Fluent, MATLAB</dd></dl></div><figure class="clip "><div class="scroll"><video src="img/airfoil-sweep.mp4" poster="img/airfoil-sweep-1600.webp" width="1600" height="836" class="box" controls muted loop playsinline preload="none" aria-label="Air speed, lift and drag from −8° to 18° at 10 m/s, steady solution. The open marker at 14° did not converge."></video></div><figcaption><span>Air speed, lift and drag from −8° to 18° at 10 m/s, steady solution. The open marker at 14° did not converge.</span></figcaption></figure><div class="t"><h2>Problem</h2><p>The wing we were studying uses the NLR 7301 airfoil with a slotted flap. We normally get airfoil data from XFLR5, but it can't model the slot properly, so we had no lift, drag or moment data that we trusted for the rest of the wing analysis.</p></div><div class="t"><h2>Approach</h2><p>I built a 2D mesh of 197,706 cells, fine enough near the surface to keep y+ around 1 on both the main element and the flap, and ran it with the k-ω SST turbulence model. There were 17 angles to get through, so I wrote a journal file that let Fluent work through them on its own.</p></div><figure class="clip "><video src="img/airfoil-mesh.mp4" poster="img/airfoil-mesh-1280.webp" width="1280" height="526" class="box" controls muted loop playsinline preload="none" aria-label="The mesh of 197,706 cells, zooming in from the whole airfoil to the flap slot."></video><figcaption><span>The mesh of 197,706 cells, zooming in from the whole airfoil to the flap slot.</span></figcaption></figure><div class="t"><p>The steady solution never settled at 14°. I reran 14° and 18° as transient simulations and averaged the forces over several shedding cycles. I also repeated the whole sweep at 20 m/s, with a finer boundary layer mesh to suit the higher speed.</p></div><div class="t"><h2>Results</h2><p>Lift peaks at 12°, with a lift coefficient of 2.74. The suction at the nose of the main element is very strong by then, with a pressure coefficient of −10.2.</p></div><figure class="clip "><div class="scroll"><video src="img/airfoil-pressure.mp4" poster="img/airfoil-pressure-1600.webp" width="1600" height="812" class="box" controls muted loop playsinline preload="none" aria-label="Pressure around the airfoil and along its surface from −4° to 12°."></video></div><figcaption><span>Pressure around the airfoil and along its surface from −4° to 12°.</span></figcaption></figure><div class="t"><p>By 16° the flow has come off the upper surface, and the steady solution drops to a lift coefficient of 1.2. I trust the transient run at 18° more. In it, vortices shed about three times a second, and the lift coefficient swings between 1.76 and 2.37 around a mean of 1.98.</p></div><figure class="clip "><video src="img/airfoil-wake.mp4" poster="img/airfoil-wake-1920.webp" width="1920" height="680" class="box" controls muted loop playsinline preload="none" aria-label="Vorticity at 18° and 10 m/s, transient solution."></video><figcaption><span>Vorticity at 18° and 10 m/s, transient solution.</span></figcaption></figure><div class="t"><p>The 10 and 20 m/s runs give almost the same lift up to 12°. The best lift-to-drag ratio goes from about 59 at 10 m/s to 66 at 20 m/s. Part of that could come from the finer mesh, since I changed both at once.</p></div><figure class=""><div class="scroll"><img src="img/airfoil-polars-1200.webp" srcset="img/airfoil-polars-640.webp 640w, img/airfoil-polars-1200.webp 1200w, img/airfoil-polars-2200.webp 2200w" sizes="(min-width:1216px) 1104px, calc(100vw - 56px)" width="3000" height="2210" alt="Lift, drag, pitching moment and lift-to-drag ratio at 10 m/s. The bars show the range of the transient solution." loading="lazy" decoding="async"></div><figcaption>Lift, drag, pitching moment and lift-to-drag ratio at 10 m/s. The bars show the range of the transient solution.</figcaption></figure><div class="t"><h2>Next steps</h2><p>The peak lift still needs a mesh independence study between 12° and 16°. I'd also rerun 16° as a transient case, because the steady result there drops much lower than the transient one at 18°.</p></div><div class="next"><a href="index.html#projects">All projects</a><a href="high-lift.html">Next: Three-element airfoil CFD</a></div></div>
+</main>
+<footer class="foot wrap"><a href="mailto:Sharif.A.Hasan09@gmail.com">Sharif.A.Hasan09@gmail.com</a><a href="https://linkedin.com/in/sharif-hasan05">LinkedIn</a><span>Ottawa, Ontario</span></footer>
+<script>
+(function(){
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".clip").forEach(function(f){
+var v=f.querySelector("video"),b=document.createElement("button"),held=still;
+b.type="button";v.removeAttribute("controls");f.querySelector("figcaption").appendChild(b);
+function s(){b.textContent=v.paused?"Play":"Pause"}
+function play(){var p=v.play();if(p)p.catch(function(){})}
+v.onplay=v.onpause=s;s();
+b.onclick=function(){held=!v.paused;held?v.pause():play()};
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+e[e.length-1].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v);
+});})();
+</script>
+</body>
+</html>
